@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cassanova | Shopping Cart</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ================== CART PAGE STYLES ================== */
+.cart-table th, .cart-table td {
+  vertical-align: middle;
+}
+
+.cart-table img {
+  width: 80px;
+  border-radius: 12px;
+}
+
+.quantity-input {
+  width: 70px;
+  text-align: center;
+}
+
+.remove-btn {
+  background-color: #e74c3c;
+  color: white;
+  border-radius: 8px;
+  padding: 5px 10px;
+  border: none;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+}
+
+.cart-summary {
+  background-color: #f0fdf9;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.cart-summary h4 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.cart-summary .form-select,
+.cart-summary .form-control {
+  margin-bottom: 10px;
+}
+
+.checkout-btn {
+  width: 100%;
+  background-color: #1abc9c;
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px;
+}
+
+.checkout-btn:hover {
+  background-color: #16a085;
+  color: white;
+}
+/* ================== POLICIES BOX ================== */
+.policy-box{
+  background: #ffffff;
+  border: 1px solid #b2dfdb;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+
+.policy-box h6{
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.policy-box ul{
+  padding-left: 18px;
+  margin-bottom: 10px;
+}
+
+.policy-box li{
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.policy-box .form-check-label{
+  font-size: 0.88rem;
+}
+
+</style>
+</head>
+
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-cassanova sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/newlogo.png" class="brand-logo">
+      <span class="brand-name">Cassanova</span>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="giftcard.html">Gift Card</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="btn btn-custom btn-sm px-3" href="register.html">Register</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="nav-link cart-link" href="cart.html">🛒<span class="cart-badge">0</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="container my-5">
+  <h1 class="section-title text-center mb-5">Shopping Cart</h1>
+
+  <div class="row g-4">
+    <!-- CART ITEMS -->
+    <div class="col-lg-8">
+      <div class="table-responsive">
+        <table class="table cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Colour</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-items"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CART SUMMARY -->
+    <div class="col-lg-4">
+      <div class="cart-summary">
+        <h4>Order Summary</h4>
+        <p>Subtotal: <span id="subtotal">RM 75.00</span></p>
+
+        <label>Shipping:</label>
+        <select id="shipping" class="form-select">
+          <!-- Malaysia -->
+          <option value="peninsular" data-fee="10" data-zone="MY">Malaysia Peninsular - RM10</option>
+          <option value="sabah" data-fee="15" data-zone="MY">Sabah / Sarawak - RM15</option>
+
+          <!-- Worldwide (no discount) -->
+          <option value="world-standard" data-fee="45" data-zone="WW">Worldwide (Standard) - RM45</option>
+          <option value="world-express" data-fee="70" data-zone="WW">Worldwide (Express) - RM70</option>
+        </select>
+
+        <p>Total: <span id="total">RM 85.00</span></p>
+
+<h5 class="mt-4">Shipping Address</h5>
+<form id="checkout-form">
+  <input type="text" class="form-control mb-2" placeholder="Full Name" required>
+  <input type="email" class="form-control mb-2" placeholder="Email" required>
+  <input type="tel" class="form-control mb-2" placeholder="Phone Number" required>
+  <textarea class="form-control mb-2" placeholder="Address" rows="3" required></textarea>
+  <input type="text" class="form-control mb-3" placeholder="City / Town" required>
+
+  <!-- PAYMENT METHOD -->
+  <h5 class="mt-3">Payment Method</h5>
+
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="radio" name="paymentMethod" id="pay-cod" value="Cash on Delivery" checked>
+    <label class="form-check-label" for="pay-cod">
+      Cash on Delivery (COD)
+    </label>
+  </div>
+
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="radio" name="paymentMethod" id="pay-transfer" value="Online Banking">
+    <label class="form-check-label" for="pay-transfer">
+      Online Banking / Transfer
+    </label>
+  </div>
+
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="radio" name="paymentMethod" id="pay-ewallet" value="E-Wallet">
+    <label class="form-check-label" for="pay-ewallet">
+      E-Wallet (TNG / GrabPay / Boost)
+    </label>
+  </div>
+
+  <!-- Optional: show a note when transfer/e-wallet selected -->
+  <div id="payment-note" class="alert alert-info py-2 d-none" style="border-radius:12px;">
+    After checkout, we’ll show payment instructions.
+  </div>
+
+  <!-- POLICIES (Return / Shipping / Terms) -->
+  <div class="policy-box">
+    <h6>Policies</h6>
+
+    <ul class="mb-2">
+      <li><strong>Return:</strong> Returns accepted within <strong>7 days</strong> of delivery (unused & original packaging).</li>
+      <li><strong>Shipping:</strong> Orders processed in <strong>1–3 working days</strong>. Shipping fee is based on location.</li>
+      <li><strong>Terms:</strong> Product images may vary slightly due to lighting/screen settings.</li>
+    </ul>
+
+  <div class="form-check mt-2">
+    <input class="form-check-input" type="checkbox" id="agreePolicies" required>
+    <label class="form-check-label" for="agreePolicies">
+      I have read and agree to the Policies and Terms & Conditions.
+    </label>
+  </div>
+</div>
+
+  <button type="submit" class="checkout-btn">Checkout</button>
+</form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="mt-5 bg-teal text-white py-4">
+  <div class="container">
+
+    <div class="text-center mb-3">
+      <h2 style="font-family: 'Lobster', cursive; font-size:28px;">CassaNova</h2>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+      <div class="footer-social d-flex align-items-center mb-2 mb-md-0">
+        <a href="https://www.instagram.com/cassanova_arau/" target="_blank" class="me-2" rel="noopener">
+          <img src="images/instagram.png" alt="Instagram" class="social-icon">
+        </a>
+        <a href="https://www.facebook.com/share/1Ev54LvGzY/?mibextid=wwXIfr" target="_blank" class="me-2" rel="noopener">
+          <img src="images/facebook.png" alt="Facebook" class="social-icon">
+        </a>
+        <a href="https://www.tiktok.com/@cassanova_arau" target="_blank" rel="noopener">
+          <img src="images/tiktok.png" alt="TikTok" class="social-icon">
+        </a>
+      </div>
+
+      <div class="mb-2 mb-md-0 text-center">
+        <p class="mb-0">Location: UiTM Arau, 02600, Arau, Perlis</p>
+      </div>
+
+      <div class="text-end">
+        <p class="mb-1">Contact: 011-2644-9719</p>
+        <p class="mb-0">Office: 04-484-000</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <p class="mt-2 mb-0">© 2026 CassaNova. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+<!-- ================= PAYMENT DETAILS MODAL ================= -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:18px;">
+      <div class="modal-header">
+        <h5 class="modal-title">Payment Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="alert alert-info py-2" style="border-radius:12px;">
+          Please complete payment and fill in your payment reference to confirm your order.
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label fw-bold mb-1">Payment Method</label>
+          <input type="text" id="pm-method" class="form-control" readonly>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label fw-bold mb-1">Reference / Transaction ID</label>
+          <input type="text" id="pm-ref" class="form-control" placeholder="e.g. FPX123456 / TNG-XXXX" required>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label fw-bold mb-1">Upload Receipt (optional)</label>
+          <input type="file" id="pm-receipt" class="form-control" accept="image/*">
+          <div class="form-text">We won’t store the file permanently (front-end demo).</div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-custom" id="confirmPaymentBtn">Confirm Payment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RECEIPT MODAL ================= -->
+<div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content" style="border-radius:18px;">
+      <div class="modal-header">
+        <h5 class="modal-title">Order Confirmed ✅</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="receiptArea" style="background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:16px;">
+          <!-- receipt html injected here -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-custom" id="printReceiptBtn">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+</html>

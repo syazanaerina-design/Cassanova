@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cassanova | Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+     <style>
+    /* Product hover image */
+    .img-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      display: block;
+      transition: opacity 0.4s ease;
+    }
+
+    .img-wrapper .hover-img {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    .img-wrapper:hover .hover-img {
+      opacity: 1;
+    }
+
+    .product-card {
+      padding: 15px;
+      text-align: center;
+      height: 100%;
+    }
+
+    .product-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .product-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Filter */
+    .filter-box {
+      background: var(--primary-light);
+      padding: 20px;
+      border-radius: 15px;
+    }
+    /* Make product cards bigger */
+.product-card{
+  padding: 22px;
+}
+
+/* Bigger product images */
+.img-wrapper{
+  border-radius: 18px;
+}
+/* Image wrapper */
+.img-wrapper{
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.img-wrapper img{
+  width: 100%;
+  height: 260px;       /* same catalogue size as old */
+  display: block;
+  object-fit: cover;   /* same look as old */
+}
+
+
+/* Hover image */
+.img-wrapper .hover-img{
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.img-wrapper:hover .hover-img{
+  opacity: 1;
+}
+
+
+/* Titles not too bold */
+.product-title{
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+
+/* Promo + Top Seller badges */
+.badge-top{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  background: #ffb703;
+  color: #111;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.badge-promo{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: #ef4444;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* Price formatting */
+.price-wrap{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.old-price{
+  text-decoration: line-through;
+  opacity: 0.65;
+  font-size: 0.95rem;
+}
+
+.new-price{
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Make the whole product block consistently sized */
+.product-card{
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* Bigger product title */
+.product-big-title {
+  font-size: 1.25rem;   /* was ~1rem */
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Bigger subtitle */
+.product-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #555;
+}
+
+/* Bigger price */
+.price,
+.new-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Old price slightly smaller */
+.old-price {
+  font-size: 1rem;
+}
+
+/* Bigger button text */
+.product-card .btn {
+  font-size: 1.05rem;
+  padding: 10px 0;
+}
+/* keep product cards same size even if only 1 result */
+.product {
+  display: flex;
+  justify-content: center;
+}
+
+.product-card {
+  width: 100%;
+  max-width: 360px;   /* adjust: 320–380 */
+}
+
+  </style>
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-cassanova sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img
+            src="images/newlogo.png"
+            class="brand-logo"
+            alt="Cassanova Logo"
+          />
+          <span class="brand-name">Cassanova</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="giftcard.html">Gift Card</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-custom btn-sm px-3" href="register.html"
+                >Register</a
+              >
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="nav-link cart-link" href="cart.html"
+                >🛒<span class="cart-badge" id="cartCount">0</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="container my-5">
+        <h1 class="section-title text-center">Shop Our Products</h1>
+
+        <!-- FILTER -->
+        <div class="filter-box row g-3 align-items-end my-4">
+          <div class="col-md-4">
+            <label>Category</label>
+            <select id="categoryFilter" class="form-select">
+              <option value="all">All</option>
+              <option value="food">Food</option>
+              <option value="accessories">Accessories</option>
+              <option value="kitchenware">Kitchenware</option>
+              <option value="stationery">Stationery</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label>Max Price (RM)</label>
+            <input
+              type="number"
+              id="priceFilter"
+              class="form-control"
+              placeholder="e.g. 30"
+            />
+          </div>
+
+          <div class="col-md-4">
+            <button class="btn btn-primary w-100" onclick="filterProducts()">
+              Apply Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="row mb-3">
+          <div class="col-md-12">
+            <input
+              type="text"
+              id="searchBar"
+              class="form-control"
+              placeholder="Search products..."
+            />
+          </div>
+        </div>
+
+        <!-- ================= PRODUCT LIST ================= -->
+        <div class="product-wrapper">
+  <div class="product-container">
+    <div class="row g-4 mt-4">
+          <!-- 1 Phone Case (TOP SELLER) -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="accessories"
+            data-price="35"
+          >
+            <a href="phonecase.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <span class="badge-top">TOP SELLER</span>
+                  <img
+                    src="images/phonecase1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Phone Case"
+                  />
+                  <img
+                    src="images/phonecase-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Phone Case Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">
+                    CASSANOVA X Katseyes Full Cover Phone Case
+                  </h5>
+                  <p class="product-subtitle">
+                    High Quality Phone Case Plain Case Magnetic
+                  </p>
+                </div>
+                <div class="price mb-2">RM 35.00</div>
+
+                <!-- BUTTON LINK (TO CATALOGUE) -->
+                <a class="btn btn-custom w-100" href="phonecase.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 2 Edible Straw (TOP SELLER) -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="kitchenware"
+            data-price="20"
+          >
+            <a href="ediblestraw.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <span class="badge-top">TOP SELLER</span>
+                  <img
+                    src="images/straw1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Edible Straw"
+                  />
+                  <img
+                    src="images/straw-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Edible Straw Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">CASSANOVA Edible Straw</h5>
+                  <p class="product-subtitle">
+                    Cassava Drinking Straws Suitable for Hot Drinks and Cold
+                    Drinks 100 pcs
+                  </p>
+                </div>
+                <div class="price mb-2">RM 20.00</div>
+
+                <a class="btn btn-custom w-100" href="ediblestraw.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 3 Spread (TOP SELLER) -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="food"
+            data-price="19"
+          >
+            <a href="spread.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <span class="badge-top">TOP SELLER</span>
+                  <img
+                    src="images/spread1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Spread"
+                  />
+                  <img
+                    src="images/spread-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Spread Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">CASSANOVA Vegan Spread</h5>
+                  <p class="product-subtitle">Organic, Dairy Free, 250g</p>
+                </div>
+                <div class="price mb-2">RM 19.00</div>
+                <span class="calories">120 kcal / serving</span>
+
+                <a class="btn btn-custom w-100" href="spread.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 4 Cookies -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="food"
+            data-price="25"
+          >
+            <a href="cookies.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <img
+                    src="images/cookies1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Cookies"
+                  />
+                  <img
+                    src="images/cookies-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Cookies Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">
+                    CASSANOVA Gluten-Free Cookies
+                  </h5>
+                  <p class="product-subtitle">Chocolate Chip Cookies, 250g</p>
+                </div>
+                <div class="price mb-2">RM 25.00</div>
+                <span class="calories">180 kcal</span>
+
+                <a class="btn btn-custom w-100" href="cookies.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 5 Food Container -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="kitchenware"
+            data-price="30"
+          >
+            <a href="foodcontainer.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <img
+                    src="images/container1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Container"
+                  />
+                  <img
+                    src="images/container-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Container Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">
+                    CASSANOVA Cassava Food Container
+                  </h5>
+                  <p class="product-subtitle">Round, 50 Pcs, 500–1000ml</p>
+                </div>
+                <div class="price mb-2">RM 30.00</div>
+
+                <a class="btn btn-custom w-100" href="foodcontainer.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 6 Flowerpot (PROMO) -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="accessories"
+            data-price="35"
+          >
+            <a href="flowerpot.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <span class="badge-promo">PROMO</span>
+                  <img
+                    src="images/pot1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Flowerpot"
+                  />
+                  <img
+                    src="images/pot-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Flowerpot Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">
+                    CASSANOVA Cassava Flower Pot
+                  </h5>
+                  <p class="product-subtitle">Cassava Pot Flower Seedling</p>
+                </div>
+                <div class="price-wrap mb-2">
+                  <span class="old-price">RM 45.00</span>
+                  <span class="price new-price">RM 35.00</span>
+                </div>
+
+                <a class="btn btn-custom w-100" href="flowerpot.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 7 Cutlery -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="kitchenware"
+            data-price="22"
+          >
+            <a href="cutlery.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <img
+                    src="images/cutlery1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Cutlery"
+                  />
+                  <img
+                    src="images/cutlery-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Cutlery Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">CASSANOVA Cassava Cutlery</h5>
+                  <p class="product-subtitle">
+                    Biodegradable Fork / Spoon / Knife, Safe for Hot & Cold Use
+                    50pcs
+                  </p>
+                </div>
+                <div class="price mb-2">RM 22.00</div>
+
+                <a class="btn btn-custom w-100" href="cutlery.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 8 Noodle -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="food"
+            data-price="15"
+          >
+            <a href="noodle.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <img
+                    src="images/noodles1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Noodles"
+                  />
+                  <img
+                    src="images/noodles-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Noodles Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">
+                    CASSANOVA Vegan Noodles
+                  </h5>
+                  <p class="product-subtitle">Eggless / Vegetarian, 5 x 112g</p>
+                </div>
+                <div class="price mb-2">RM 15.00</div>
+                <span class="calories">250 kcal</span>
+
+                <a class="btn btn-custom w-100" href="noodle.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 9 Insoles (PROMO) -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="accessories"
+            data-price="25"
+          >
+            <a href="insoles.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <span class="badge-promo">PROMO</span>
+                  <img
+                    src="images/insoles1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Shoe Insoles"
+                  />
+                  <img
+                    src="images/insoles-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Shoe Insoles Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">CASSANOVA Shoe Insoles</h5>
+                  <p class="product-subtitle">
+                    Soft, Breathable, Odor-Prevention Sport Insole
+                  </p>
+                </div>
+                <div class="price-wrap mb-2">
+                  <span class="old-price">RM 30.00</span>
+                  <span class="price new-price">RM 25.00</span>
+                </div>
+
+                <a class="btn btn-custom w-100" href="insoles.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 10 Glue (PROMO) -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="stationery"
+            data-price="9"
+          >
+            <a href="glue.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <span class="badge-promo">PROMO</span>
+                  <img
+                    src="images/glue1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Glue"
+                  />
+                  <img
+                    src="images/glue-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Glue Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">CASSANOVA Glue 30ml</h5>
+                  <p class="product-subtitle">
+                    Non-toxic, safe for kids, strong adhesive, perfect for
+                    school projects & crafts
+                  </p>
+                </div>
+                <div class="price-wrap mb-2">
+                  <span class="old-price">RM 12.00</span>
+                  <span class="price new-price">RM 9.00</span>
+                </div>
+
+                <a class="btn btn-custom w-100" href="glue.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 11 Ruler -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="stationery"
+            data-price="8"
+          >
+            <a href="ruler.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <img
+                    src="images/ruler1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Ruler"
+                  />
+                  <img
+                    src="images/ruler-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Ruler Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">CASSANOVA Cassava Ruler</h5>
+                  <p class="product-subtitle">
+                    Straight, Wooden Ruler, 15/30cm
+                  </p>
+                </div>
+                <div class="price mb-2">RM 8.00</div>
+
+                <a class="btn btn-custom w-100" href="ruler.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+
+          <!-- 12 Notebook -->
+          <div
+            class="col-12 col-md-4 product"
+            data-category="stationery"
+            data-price="25"
+          >
+            <a href="notebook.html" class="product-link">
+              <div class="product-card shadow-sm rounded-4">
+                <div class="img-wrapper">
+                  <img
+                    src="images/notebook1.jpg"
+                    class="main-img rounded-4 mb-2"
+                    alt="Notebook"
+                  />
+                  <img
+                    src="images/notebook-back.jpg"
+                    class="hover-img rounded-4"
+                    alt="Notebook Back"
+                  />
+                </div>
+                <div class="product-title mb-2">
+                  <h5 class="product-big-title">CASSANOVA A4 Plain Notebook</h5>
+                  <p class="product-subtitle">
+                    2026 New Style, Hard Cover, 360 pages
+                  </p>
+                </div>
+                <div class="price mb-2">RM 25.00</div>
+
+                <a class="btn btn-custom w-100" href="notebook.html"
+                  >View Product</a
+                >
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-5 bg-teal text-white py-4">
+      <div class="container">
+        <div class="text-center mb-3">
+          <h2 style="font-family: 'Lobster', cursive; font-size: 28px">
+            CassaNova
+          </h2>
+        </div>
+
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <div class="footer-social d-flex align-items-center mb-2 mb-md-0">
+            <a
+              href="https://www.instagram.com/cassanova_arau/"
+              target="_blank"
+              class="me-2"
+              rel="noopener"
+            >
+              <img
+                src="images/instagram.png"
+                alt="Instagram"
+                class="social-icon"
+              />
+            </a>
+            <a
+              href="https://www.facebook.com/share/1Ev54LvGzY/?mibextid=wwXIfr"
+              target="_blank"
+              class="me-2"
+              rel="noopener"
+            >
+              <img
+                src="images/facebook.png"
+                alt="Facebook"
+                class="social-icon"
+              />
+            </a>
+            <a
+              href="https://www.tiktok.com/@cassanova_arau"
+              target="_blank"
+              rel="noopener"
+            >
+              <img src="images/tiktok.png" alt="TikTok" class="social-icon" />
+            </a>
+          </div>
+
+          <div class="mb-2 mb-md-0 text-center">
+            <p class="mb-0">Location: UiTM Arau, 02600, Arau, Perlis</p>
+          </div>
+
+          <div class="text-end">
+            <p class="mb-1">Contact: 011-2644-9719</p>
+            <p class="mb-0">Office: 04-484-000</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <p class="mt-2 mb-0">© 2026 CassaNova. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= FILTER + SEARCH SCRIPT ================= -->
+<script>
+  function applyVisibility(product, shouldShow) {
+    product.classList.toggle("d-none", !shouldShow);
+  }
+
+  function filterProducts() {
+    const category = document.getElementById("categoryFilter").value;
+    const price = document.getElementById("priceFilter").value;
+    const products = document.querySelectorAll(".product");
+
+    products.forEach((product) => {
+      const productCategory = product.dataset.category;
+      const productPrice = Number(product.dataset.price);
+
+      const categoryMatch = category === "all" || productCategory === category;
+      const priceMatch = !price || productPrice <= Number(price);
+
+      applyVisibility(product, categoryMatch && priceMatch);
+    });
+  }
+
+  const searchInput = document.getElementById("searchBar");
+  searchInput.addEventListener("input", function () {
+    const query = this.value.toLowerCase();
+    const products = document.querySelectorAll(".product");
+
+    products.forEach((product) => {
+      const title = product
+        .querySelector(".product-big-title")
+        .textContent.toLowerCase();
+
+      const subtitle = product
+        .querySelector(".product-subtitle")
+        .textContent.toLowerCase();
+
+      const match = title.includes(query) || subtitle.includes(query);
+      applyVisibility(product, match);
+    });
+  });
+</script>
+
+    <script src="js/cart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

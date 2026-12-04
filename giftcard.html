@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cassanova | Gift Card</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      .gift-card-box {
+        background: var(--primary-light);
+        border-radius: 20px;
+        padding: 30px;
+      }
+
+      .gift-preview {
+        background: linear-gradient(135deg, #1abc9c, #16a085);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .gift-preview h3 {
+        font-family: "Lobster", cursive;
+        font-size: 32px;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-cassanova sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="images/newlogo.png" class="brand-logo" />
+          <span class="brand-name">Cassanova</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="giftcard.html">Gift Card</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-custom btn-sm px-3" href="register.html"
+                >Register</a
+              >
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="nav-link cart-link" href="cart.html"
+                >🛒<span class="cart-badge">0</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="container my-5">
+        <h1 class="section-title text-center">Send a Cassanova Gift Card 🎁</h1>
+
+        <div class="row g-4 mt-4">
+          <!-- FORM -->
+          <div class="col-md-6">
+            <div class="gift-card-box">
+              <form id="giftCardForm">
+                <label class="mb-1">Gift Amount (RM)</label>
+                <select class="form-select mb-3" id="amount">
+                  <option value="25">RM 25</option>
+                  <option value="50">RM 50</option>
+                  <option value="100">RM 100</option>
+                  <option value="200">RM 200</option>
+                </select>
+
+                <label class="mb-1">Send Gift Card Via</label>
+                <select
+                  class="form-select mb-3"
+                  id="sendMethod"
+                  onchange="toggleSendMethod()"
+                >
+                  <option value="email">Email</option>
+                  <option value="member">Phone Number</option>
+                </select>
+
+                <!-- EMAIL -->
+                <div id="emailField">
+                  <label class="mb-1">Recipient Email</label>
+                  <input
+                    type="email"
+                    class="form-control mb-3"
+                    id="email"
+                    placeholder="friend@email.com"
+                    required
+                  />
+                </div>
+
+                <!-- PHONE NUMBER -->
+                <div id="memberField" class="hidden">
+                  <label class="mb-1">Phone Number</label>
+                  <input
+                    type="text"
+                    class="form-control mb-3"
+                    id="phoneNumber"
+                    placeholder="e.g. 01112223333"
+                    required
+                  />
+                </div>
+
+                <label class="mb-1">Message</label>
+                <textarea
+                  class="form-control mb-3"
+                  id="message"
+                  rows="3"
+                  placeholder="Write a message..."
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary w-100">
+                  Purchase Gift Card
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- PREVIEW -->
+          <div class="col-md-6">
+            <div class="gift-preview">
+              <h3>Cassanova Gift Card</h3>
+              <p class="mt-3">A thoughtful gift for every occasion</p>
+              <h2 id="previewAmount">RM 25</h2>
+              <p id="previewMessage">Your message will appear here</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-5 bg-teal text-white py-4">
+      <div class="container">
+        <div class="text-center mb-3">
+          <h2 style="font-family: 'Lobster', cursive; font-size: 28px">
+            CassaNova
+          </h2>
+        </div>
+
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap"
+        >
+          <div class="footer-social d-flex align-items-center mb-2 mb-md-0">
+            <a
+              href="https://www.instagram.com/cassanova_arau/"
+              target="_blank"
+              class="me-2"
+              rel="noopener"
+            >
+              <img
+                src="images/instagram.png"
+                alt="Instagram"
+                class="social-icon"
+              />
+            </a>
+            <a
+              href="https://www.facebook.com/share/1Ev54LvGzY/?mibextid=wwXIfr"
+              target="_blank"
+              class="me-2"
+              rel="noopener"
+            >
+              <img
+                src="images/facebook.png"
+                alt="Facebook"
+                class="social-icon"
+              />
+            </a>
+            <a
+              href="https://www.tiktok.com/@cassanova_arau"
+              target="_blank"
+              rel="noopener"
+            >
+              <img src="images/tiktok.png" alt="TikTok" class="social-icon" />
+            </a>
+          </div>
+
+          <div class="mb-2 mb-md-0 text-center">
+            <p class="mb-0">Location: UiTM Arau, 02600, Arau, Perlis</p>
+          </div>
+
+          <div class="text-end">
+            <p class="mb-1">Contact: 011-2644-9719</p>
+            <p class="mb-0">Office: 04-484-000</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <p class="mt-2 mb-0">© 2026 CassaNova. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <!-- Load cart.js -->
+
+    <script>
+      function toggleSendMethod() {
+        const method = document.getElementById("sendMethod").value;
+
+        document
+          .getElementById("emailField")
+          .classList.toggle("hidden", method !== "email");
+        document
+          .getElementById("memberField")
+          .classList.toggle("hidden", method !== "member");
+
+        // Make required correct (so form submits properly)
+        document.getElementById("email").required = method === "email";
+        document.getElementById("phoneNumber").required = method === "member";
+      }
+
+      // Update preview
+      document.getElementById("amount").addEventListener("change", (e) => {
+        document.getElementById("previewAmount").innerText =
+          "RM " + e.target.value;
+      });
+      document.getElementById("message").addEventListener("input", (e) => {
+        document.getElementById("previewMessage").innerText =
+          e.target.value || "Your message will appear here";
+      });
+
+      // ===== Gift Card -> CassanovaCart (same as shop) =====
+      document
+        .getElementById("giftCardForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const method = document.getElementById("sendMethod").value;
+          const amount = parseFloat(document.getElementById("amount").value);
+
+          // Build gift card item (match shop cart structure: qty, price, img, etc.)
+          const giftCardItem = {
+            name: "Cassanova Gift Card",
+            subtitle:
+              method === "email" ? "Send via Email" : "Send via Phone Number",
+            price: amount,
+            qty: 1,
+            colour: "N/A",
+            img: "images/giftcard.jpg",
+
+            // extra details for display later (optional)
+            type: "giftcard",
+            method: method,
+            email:
+              method === "email" ? document.getElementById("email").value : "",
+            phone:
+              method === "member"
+                ? document.getElementById("phoneNumber").value
+                : "",
+            message: document.getElementById("message").value || "",
+          };
+
+          // Use the unified function from cart.js
+          addItemToCart(giftCardItem);
+
+          alert("🎉 Gift Card added to your cart!");
+        });
+
+      // Run on load
+      toggleSendMethod();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

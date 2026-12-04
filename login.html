@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cassanova | Unified Login</title>
+
+    <!-- Bootstrap & Google Fonts -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      :root {
+        --primary-dark: #16a085;
+        --primary-light: #1abc9c;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .login-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .login-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 480px;
+        padding: 3rem 2.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .login-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .brand-logo {
+        font-family: "Lobster", cursive;
+        font-size: 2.5rem;
+        color: var(--primary-dark);
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .login-subtitle {
+        text-align: center;
+        color: #64748b;
+        font-size: 0.95rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .form-label {
+        font-weight: 500;
+        color: #475569;
+        font-size: 0.9rem;
+      }
+
+      .form-control {
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        transition: all 0.2s;
+      }
+
+      .form-control:focus {
+        border-color: var(--primary-light);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(26, 188, 156, 0.1);
+      }
+
+      .btn-login {
+        background: linear-gradient(
+          to right,
+          var(--primary-light),
+          var(--primary-dark)
+        );
+        border: none;
+        border-radius: 12px;
+        padding: 0.75rem;
+        font-weight: 600;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 1.5rem;
+        transition: all 0.3s;
+      }
+
+      .btn-login:hover {
+        opacity: 0.9;
+        transform: scale(1.02);
+        box-shadow: 0 4px 15px rgba(26, 188, 156, 0.4);
+      }
+
+      .login-type-info {
+        margin-top: 2rem;
+        padding: 1rem;
+        background: #f1f5f9;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        color: #64748b;
+      }
+
+      .login-type-info b {
+        color: var(--primary-dark);
+      }
+
+      .back-to-site {
+        text-align: center;
+        margin-top: 1.5rem;
+      }
+
+      .back-to-site a {
+        color: #64748b;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+      }
+
+      .back-to-site a:hover {
+        color: var(--primary-dark);
+      }
+
+      .nav-tabs {
+        border-bottom: 2px solid #e2e8f0;
+        margin-bottom: 2rem;
+        justify-content: center;
+      }
+
+      .nav-tabs .nav-link {
+        border: none;
+        color: #64748b;
+        font-weight: 600;
+        padding: 0.8rem 2rem;
+        transition: all 0.3s;
+      }
+
+      .nav-tabs .nav-link.active {
+        color: var(--primary-dark);
+        background: transparent;
+        border-bottom: 3px solid var(--primary-dark);
+      }
+    </style>
+  </head>
+  <body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-cassanova fixed-top">
+  <div class="container">
+
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/newlogo.png" alt="Cassanova Logo" class="brand-logo">
+      <span class="brand-name">Cassanova</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="giftcard.html">Gift Card</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="btn btn-custom btn-sm px-3" href="register.html">Register</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="nav-link cart-link" href="cart.html">🛒<span class="cart-badge">0</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="login-container">
+      <div class="login-card">
+        <div class="brand-logo">Account Login</div>
+        <p class="login-subtitle">
+          Access your account for a better experience
+        </p>
+
+        <!-- Unified Form -->
+        <form id="combinedLoginForm">
+          <div class="mb-3">
+            <label class="form-label" for="email">Email Address</label>
+            <div class="input-group">
+              <span
+                class="input-group-text bg-transparent border-end-0 text-muted"
+                ><i class="bi bi-envelope"></i
+              ></span>
+              <input
+                type="email"
+                id="email"
+                class="form-control border-start-0"
+                placeholder="customer@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-group">
+              <span
+                class="input-group-text bg-transparent border-end-0 text-muted"
+                ><i class="bi bi-lock"></i
+              ></span>
+              <input
+                type="password"
+                id="password"
+                class="form-control border-start-0"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="remember" />
+              <label class="form-check-label small text-muted" for="remember"
+                >Remember me</label
+              >
+            </div>
+            <a
+              href="#"
+              class="small text-decoration-none"
+              style="color: #16a085"
+              >Forgot password?</a
+            >
+          </div>
+
+          <button type="submit" class="btn btn-login w-100">Sign In</button>
+        </form>
+
+        <div class="login-type-info">
+          <div class="d-flex align-items-start gap-2 mb-2">
+            <i class="bi bi-person-check-fill mt-1"></i>
+            <span
+              ><b>Customers:</b> Login with any email (demo mode) to shop and
+              track orders.</span
+            >
+          </div>
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-shield-lock-fill mt-1"></i>
+            <span
+              ><b>Admins:</b> Use <b>admin@cassanova.com</b> to access the
+              dashboard.</span
+            >
+          </div>
+        </div>
+
+        <div class="back-to-site">
+          <div class="small text-muted mb-2">
+            Don't have an account?
+            <a href="register.html" style="color: #16a085">Register Now</a>
+          </div>
+          <a href="index.html"
+            ><i class="bi bi-arrow-left me-1"></i> Back to Storefront</a
+          >
+        </div>
+      </div>
+    </div>
+
+<!-- FOOTER -->
+<footer class="mt-5 bg-teal text-white py-4">
+  <div class="container">
+
+    <div class="text-center mb-3">
+      <h2 style="font-family: 'Lobster', cursive; font-size:28px;">CassaNova</h2>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+      <div class="footer-social d-flex align-items-center mb-2 mb-md-0">
+        <a href="https://www.instagram.com/cassanova_arau/" target="_blank" class="me-2" rel="noopener">
+          <img src="images/instagram.png" alt="Instagram" class="social-icon">
+        </a>
+        <a href="https://www.facebook.com/share/1Ev54LvGzY/?mibextid=wwXIfr" target="_blank" class="me-2" rel="noopener">
+          <img src="images/facebook.png" alt="Facebook" class="social-icon">
+        </a>
+        <a href="https://www.tiktok.com/@cassanova_arau" target="_blank" rel="noopener">
+          <img src="images/tiktok.png" alt="TikTok" class="social-icon">
+        </a>
+      </div>
+
+      <div class="mb-2 mb-md-0 text-center">
+        <p class="mb-0">Location: UiTM Arau, 02600, Arau, Perlis</p>
+      </div>
+
+      <div class="text-end">
+        <p class="mb-1">Contact: 011-2644-9719</p>
+        <p class="mb-0">Office: 04-484-000</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <p class="mt-2 mb-0">© 2026 CassaNova. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+      document
+        .getElementById("combinedLoginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+
+          // Logic check
+          if (email === "admin@cassanova.com" && password === "admin123") {
+            // ADMIN LOGIN
+            Swal.fire({
+              icon: "success",
+              title: "Admin Access Granted",
+              text: "Redirecting to Management Dashboard...",
+              timer: 1500,
+              showConfirmButton: false,
+              background: "#fff",
+              iconColor: "#16a085",
+            }).then(() => {
+              window.location.href = "admin.html";
+            });
+          } else if (email && password.length >= 6) {
+            // CUSTOMER LOGIN (DEMO)
+            Swal.fire({
+              icon: "success",
+              title: "Welcome Back!",
+              text: `Logged in as ${email}. Happy shopping!`,
+              timer: 1500,
+              showConfirmButton: false,
+            }).then(() => {
+              // Save user to session/local for demo persistence if needed
+              localStorage.setItem(
+                "cassanova_user",
+                JSON.stringify({ email: email, role: "customer" })
+              );
+              window.location.href = "index.html";
+            });
+          } else {
+            // ERROR
+            Swal.fire({
+              icon: "error",
+              title: "Login Error",
+              text: "Please check your credentials (minimum 6 characters for demo password).",
+              confirmButtonColor: "#16a085",
+            });
+          }
+        });
+
+      // Fade-in animation
+      document.addEventListener("DOMContentLoaded", () => {
+        const card = document.querySelector(".login-card");
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "all 0.6s cubic-bezier(0.16, 1, 0.3, 1)";
+
+        setTimeout(() => {
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }, 100);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,346 @@
+/* ==========================
+   GLOBAL THEME VARIABLES
+   ========================== */
+:root {
+  --primary: #1abc9c;
+  --primary-dark: #148f77;
+  --primary-light: #e8f8f5;
+  --accent: #16a085;
+  --text-dark: #2c3e50;
+  --bg-light: #f9fefe;
+}
+
+/* ==========================
+   GLOBAL RESET & BODY
+   ========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================
+   NAVBAR
+   ========================== */
+.navbar-cassanova {
+  background-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo {
+  height: 42px;
+  margin-right: 10px;
+}
+
+.brand-name {
+  font-family: 'Lobster', cursive;
+  font-size: 26px;
+  color: #fff;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  position: relative;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--primary-light) !important;
+}
+
+.navbar-nav .nav-link.active::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  bottom: 0;
+  left: 0;
+}
+body { padding-top: 80px; }
+
+.navbar-cassanova {
+  background-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+}
+
+/* ==========================
+   BUTTONS
+   ========================== */
+.btn-primary, .btn-custom {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  border-radius: 10px;
+}
+
+.btn-primary:hover, .btn-custom:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* ==========================
+   PRODUCT CARD
+   ========================== */
+.product-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* ==========================
+   IMAGE WRAPPER
+   ========================== */
+.img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  width: 100%;
+  height: 250px; /* uniform catalogue height */
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* cover all container, crops excess */
+  transition: opacity 0.4s ease;
+  display: block;
+}
+
+.hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.img-wrapper:hover .hover-img {
+  opacity: 1;
+}
+
+/* ==========================
+   PRODUCT TITLES & PRICE
+   ========================== */
+.product-big-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.product-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: #555;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.calories {
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* ==========================
+   GRID FIX FOR CATALOGUE
+   ========================== */
+.product-wrapper .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.product-wrapper .product {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 300px; /* all items take equal width min 300px */
+}
+
+/* ==========================
+   SEARCH BAR
+   ========================== */
+#searchInput {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+/* ==========================
+   FOOTER
+   ========================== */
+footer {
+  background-color: var(--primary-dark);
+  color: #fff;
+  padding: 30px 0;
+  text-align: center;
+}
+
+footer a {
+  color: var(--primary-light);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+@media (max-width: 768px) {
+  .img-wrapper {
+    height: 180px;
+  }
+}
+.cart-badge {
+  background: #fff;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  line-height: 1.2;
+}
+
+/* FORCE SMALL FOOTER SOCIAL ICONS */
+footer img.social-icon {
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
+  object-fit: contain;
+  display: inline-block;
+  opacity: 0.85;
+}
+
+footer a {
+  line-height: 1;
+}
+
+/* RECOMMENDED PRODUCTS */
+section h3 {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+section .card {
+  border-radius: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+section .card img {
+  max-height: 140px;
+  object-fit: cover;
+}
+/* RECOMMENDED PRODUCT IMAGE — TRUE FULL SIZE */
+.rec-img-wrapper {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.rec-img-wrapper img {
+  width: 100%;      /* fills card width */
+  height: auto;     /* keeps full image */
+  display: block;
+}
+/* Smooth video edges - About page */
+.about-video {
+  max-width: 360px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+/* ===============================
+   UNIFY PRODUCT CARD SIZES
+   =============================== */
+
+/* Featured / Best Seller cards */
+.card.text-center {
+  border-radius: 1.5rem;
+  height: 100%;
+}
+
+.rec-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* SAME as product list */
+  overflow: hidden;
+  border-radius: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.rec-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Match spacing & typography */
+.card.text-center h6 {
+  min-height: 48px; /* keeps title height consistent */
+  font-weight: 600;
+}
+
+.card.text-center .price {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+a.stretched-link {
+  text-decoration: none;
+  color: inherit;
+}

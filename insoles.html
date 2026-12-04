@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASSANOVA Gluten-Free Coookies | E-Catalogue</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Page-only CSS -->
+  <style>
+    body { padding-top: 80px; }
+
+    .product-container { display: flex; flex-wrap: wrap; gap: 30px; }
+    .product-image, .product-info { flex: 1; min-width: 300px; }
+
+    .product-main-img {
+      width: 100%;
+      max-width: 520px;
+      display: block;
+      margin: 0 auto 25px;
+      border-radius: 20px;
+    }
+
+    .gallery-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .gallery-img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 14px;
+      cursor: pointer;
+      border: 2px solid #b2dfdb;
+      transition: transform 0.2s;
+    }
+
+    .gallery-img:hover { transform: scale(1.05); }
+
+    /* Video */
+    .product-video {
+      width: 100%;
+      max-width: 520px;
+      display: block;
+      margin: 0 auto 10px;
+      border-radius: 20px;
+      border: 2px solid #b2dfdb;
+      overflow: hidden;
+    }
+
+    .product-title { font-size: 2rem; font-weight: bold; line-height: 1.2; }
+    .product-price { font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; }
+    .product-desc { margin-bottom: 20px; white-space: pre-line; }
+
+    .color-option {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 10px;
+      border: 2px solid #ccc;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .color-option:hover { transform: scale(1.06); }
+    .color-option.selected { border: 3px solid var(--primary); }
+
+    .quantity-input {
+      width: 70px;
+      padding: 6px;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-left: 10px;
+    }
+
+    .spec-box {
+      background: var(--primary-light);
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #b2dfdb;
+      margin-top: 20px;
+    }
+
+    /* Recommended products */
+    .recommended-wrap { margin-top: 50px; }
+    .recommended-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 18px; }
+    .product-card-link { text-decoration: none; color: inherit; display: block; }
+    .rec-card {
+      border: 2px solid #b2dfdb;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: #fff;
+      height: 100%;
+    }
+    .rec-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .rec-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .rec-body { padding: 14px 14px 16px; }
+    .rec-name { font-weight: 800; margin-bottom: 6px; }
+    .rec-price { font-weight: 800; }
+    .rec-hint { font-size: 0.9rem; opacity: 0.75; margin-top: 4px; }
+
+    @media (max-width: 768px) {
+      .product-container { flex-direction: column; }
+      .rec-img { height: 170px; }
+    }
+    .card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* Very subtle smooth corners for recommended product images */
+.rec-img-wrapper {
+  border-radius: 6px;   /* small, gentle curve */
+  overflow: hidden;
+}
+
+.rec-img-wrapper img {
+  border-radius: 6px;   /* ensures image follows wrapper */
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-cassanova fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="images/newlogo.png" class="brand-logo" alt="Logo">
+      <span class="brand-name">Cassanova</span>
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-lg-3 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="giftcard.html">Gift Card</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item">
+          <a class="nav-link cart-link" href="cart.html">🛒 <span class="cart-badge" id="cartCount">0</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- CONTENT -->
+<div class="container mt-4">
+
+  <a href="shop.html" class="btn btn-custom mb-4">← Back to Shop</a>
+
+  <div class="product-container">
+
+    <!-- IMAGES + VIDEO -->
+    <div class="product-image">
+      <img id="mainImage" src="images/insoles1.jpg" class="product-main-img" alt="Shoe Insoles">
+
+      <div class="gallery-row">
+        <img src="images/insoles2.jpg" class="gallery-img" onclick="changeMainImage(this)" alt="Thumb 1">
+        <img src="images/insoles3.jpg" class="gallery-img" onclick="changeMainImage(this)" alt="Thumb 2">
+        <img src="images/insoles4.jpg" class="gallery-img" onclick="changeMainImage(this)" alt="Thumb 3">
+        <img src="images/insoles1.jpg" class="gallery-img" onclick="changeMainImage(this)" alt="Thumb 3">
+      </div>
+
+      <!-- VIDEO BELOW IMAGE -->
+      <!-- Replace src with your video file, e.g. videos/notebook.mp4 -->
+      <video class="product-video" controls playsinline>
+        <source src="images/Insoles.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="text-center small mb-2" style="opacity:.75;">
+        Watch product video
+      </div>
+    </div>
+
+      <!-- INFO -->
+<div class="product-info">
+  <div class="product-title">
+    CASSANOVA Shoe Insoles <br>
+    Soft, Breathable, Odor-Prevention <br>
+    Sport Insole
+  </div>
+
+      <div class="product-price">
+    <span class="text-muted text-decoration-line-through">RM 30.00</span><br>
+    <strong class="text-danger">RM 25.00</strong>
+  </div>
+
+      <div class="product-desc">
+    Comfortable and supportive shoe insole made from high-quality cassava-based material.
+    Designed to provide cushioning and everyday comfort while helping reduce foot fatigue.
+  </div>
+
+
+      <!-- QUANTITY -->
+      <div class="mb-3 d-flex align-items-center">
+        <strong>Quantity:</strong>
+        <input type="number" id="quantity" class="quantity-input" value="1" min="1">
+      </div>
+
+ 
+      <!-- ADD TO CART -->
+      <button class="btn btn-custom add-to-cart-btn"
+        data-name="CASSANOVA Shoe Insoles"
+        data-price="20"
+        data-image="images/insoles1.jpg">
+        Add to Cart
+      </button>
+
+      <!-- SPEC -->
+      <div class="spec-box">
+        <p><strong>Material:</strong> Cassava composite</p>
+        <p><strong>Compatibility:</strong> Fits most shoe type</p>
+        <p><strong>Protection:</strong> Cushioned & supportive</p>
+        <p><strong>Design:</strong> Slim, lightweight & flexible</p>
+        <p><strong>Feature:</strong> Helps reduce foot fatigue</p>
+      </div>
+
+
+  </div>
+
+  <!-- RECOMMENDED PRODUCTS -->
+<div class="recommended-wrap">
+  <h3 class="recommended-title">Recommended Products</h3>
+
+  <div class="row g-3">
+
+<div class="col-6 col-md-3">
+  <a href="noodles.html" class="text-decoration-none text-dark">
+    <div class="card text-center p-3 h-100">
+      <div class="rec-img-wrapper">
+        <img src="images/noodles1.jpg" alt="Cassava Vegan Noodles">
+      </div>
+      <h6 class="mb-1">Cassanova Vegan Noodles</h6>
+      <div class="price">
+      <span class="new-price">RM 12.00</span>
+    </div>
+      <span class="btn btn-custom btn-sm mt-2">View</span>
+    </div>
+  </a>
+</div>
+
+
+<div class="col-6 col-md-3">
+  <a href="flowerpot.html" class="text-decoration-none text-dark">
+    <div class="card text-center p-3 h-100">
+      <div class="rec-img-wrapper">
+        <img src="images/pot1.jpg" alt="Flower Pot">
+      </div>
+      <h6 class="mb-1">Flower Pot</h6>
+      <div class="price">
+        <span class="text-muted text-decoration-line-through">RM 45.00</span><br>
+        <strong class="text-danger">RM 35.00</strong>
+      </div>
+      <span class="btn btn-custom btn-sm mt-2">View</span>
+    </div>
+  </a>
+</div>
+
+
+            <div class="col-6 col-md-3">
+              <a href="spread.html" class="text-decoration-none text-dark">
+                <div class="card text-center p-3 h-100">
+                  <div class="rec-img-wrapper">
+                    <img src="images/spread1.jpg" alt="Spread" />
+                  </div>
+                  <h6 class="mb-1 mt-2">CASSANOVA Organic Cassava Spread</h6>
+                  <div class="price">RM 19.00</div>
+                  <span class="btn btn-custom btn-sm mt-2">View</span>
+                </div>
+              </a>
+            </div>
+
+<div class="col-6 col-md-3">
+  <a href="foodcontainer.html" class="text-decoration-none text-dark">
+    <div class="card text-center p-3 h-100">
+      <div class="rec-img-wrapper">
+        <img src="images/container1.jpg" alt="Food Container">
+      </div>
+      <h6 class="mb-1">Cassanova Food Container</h6>
+      <div class="price">RM 30.00</div>
+      <span class="btn btn-custom btn-sm mt-2">View</span>
+    </div>
+  </a>
+</div>
+
+  </div>
+</div>
+</main>
+
+<!-- ================= FOOTER (required text) ================= -->
+<!-- FOOTER -->
+<footer class="mt-5 bg-teal text-white py-4">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="text-center mb-3">
+      <h2 style="font-family: 'Lobster', cursive; font-size:28px;">CassaNova</h2>
+    </div>
+
+    <!-- Main Content: Social Media / Location / Contact -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+        <div class="footer-social d-flex align-items-center mb-2 mb-md-0">
+      <a href="https://www.instagram.com/cassanova_arau/" target="_blank" class="me-2">
+        <img src="images/instagram.png" alt="Instagram" class="social-icon">
+      </a>
+
+      <a href="https://www.facebook.com/share/1Ev54LvGzY/?mibextid=wwXIfr" target="_blank" class="me-2">
+        <img src="images/facebook.png" alt="Facebook" class="social-icon">
+      </a>
+
+      <a href="https://www.tiktok.com/@cassanova_arau" target="_blank">
+        <img src="images/tiktok.png" alt="TikTok" class="social-icon">
+      </a>
+    </div>
+
+      <!-- Location -->
+      <div class="mb-2 mb-md-0 text-center">
+        <p class="mb-0">Location: UiTM Arau, 02600, Arau, Perlis</p>
+      </div>
+
+      <!-- Contact -->
+      <div class="text-end">
+        <p class="mb-1">Contact: 011-2644-9719</p>
+        <p class="mb-0">Office: 04-484-000</p>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="text-center mt-3">
+      <p class="mt-2">&copy; 2026 CassaNova. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+  function changeMainImage(img) {
+    document.getElementById("mainImage").src = img.src;
+  }
+
+  // Color select
+  document.querySelectorAll('.color-option').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.color-option').forEach(x => x.classList.remove('selected'));
+      c.classList.add('selected');
+    });
+  });
+
+
+  document.querySelector(".add-to-cart-btn").addEventListener("click", () => {
+  const quantity = parseInt(document.getElementById("quantity").value) || 1;
+
+  addItemToCart({
+    name: "CASSANOVA Shoe Insoles",
+    price: 25,
+    img: "images/insoles1.jpg",
+    qty: quantity,
+    colour: "N/A"
+  });
+
+  alert("Shoe Insoles added to cart!");
+});
+</script>
+
+</body>
+</html>
